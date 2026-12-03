@@ -1,0 +1,1 @@
+export type RootStackParamList = { Welcome:undefined; Question:undefined; RoseIntro:undefined; Title:undefined; Poem:undefined; Passkey:undefined; Unlocked:undefined; Gallery:undefined; LoveLetter:undefined; Closing:undefined; };
