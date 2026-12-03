@@ -32,16 +32,17 @@ Thank you for being you. This letter is only a small piece of a love that is muc
 
 All my heart,
 Your forever person ♥`,
-  photos: [
-    {id:'photo-1',source:require('../assets/photos/photo1.jpg'),caption:'A little bouquet',rotation:-3.2},
-    {id:'photo-2',source:require('../assets/photos/photo2.jpg'),caption:'A warm little glow',rotation:2.4},
-    {id:'photo-3',source:require('../assets/photos/photo3.jpg'),caption:'Coffee for two',rotation:-1.8},
-    {id:'photo-4',source:require('../assets/photos/photo4.jpg'),caption:'Golden hour',rotation:3.1},
-    {id:'photo-5',source:require('../assets/photos/photo5.jpg'),caption:'Flowers at home',rotation:1.7},
-    {id:'photo-6',source:require('../assets/photos/photo6.jpg'),caption:'A cosy corner',rotation:-2.6},
-    {id:'photo-7',source:require('../assets/photos/photo7.jpg'),caption:'Just us',rotation:2.8},
-    {id:'photo-8',source:require('../assets/photos/photo8.jpg'),caption:'Made with love',rotation:-1.2}
-  ] satisfies LovePhoto[],
+  // Add any .jpg, .jpeg, .png, or .webp image to assets/photos.
+  // Metro discovers files automatically at build time; no code or filename edits needed.
+  photos: (() => {
+    const photoFiles = require.context('../assets/photos', false, /\\.(jpe?g|png|webp)$/i);
+    return photoFiles.keys().sort().map((file, index) => ({
+      id: file,
+      source: photoFiles(file) as ImageSourcePropType,
+      caption: 'A little memory',
+      rotation: [-3.2, 2.4, -1.8, 3.1, 1.7, -2.6, 2.8, -1.2][index % 8]
+    }));
+  })() satisfies LovePhoto[],
   roseColors:['#FFF9F4','#F5A6B6','#EA7F87','#E8B8C3','#F6D7D6'],
   palette:{ink:'#8B1E2D',inkSoft:'#A64B58',rose:'#B8324B',roseDeep:'#8B1E2D',peach:'#F8CDBF',cream:'#FFF7EF',blush:'#FCE6E2',paper:'#FFFDF8',marker:'#F6B8C4'}
 } as const;
