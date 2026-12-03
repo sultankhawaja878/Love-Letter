@@ -1,0 +1,1 @@
+Drop your gallery images directly into this folder. Supported: .jpg, .jpeg, .png, .webp. Any filenames are fine; no code edits or special naming pattern required. Build a new APK after adding or replacing images.
