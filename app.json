@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Love Letter",
+    "slug": "love-letter",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "android": {"package": "com.yourname.loveletter", "versionCode": 1},
+    "ios": {"bundleIdentifier": "com.yourname.loveletter", "supportsTablet": true},
+    "assetBundlePatterns": ["assets/**/*"],
+    "plugins": ["expo-font", "expo-audio"]
+  }
+}
