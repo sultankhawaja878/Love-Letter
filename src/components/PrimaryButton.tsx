@@ -1,0 +1,6 @@
+import React from 'react';
+import {Pressable,StyleProp,StyleSheet,Text,ViewStyle} from 'react-native';
+import {theme} from '../theme';
+type Props={title:string;onPress:()=>void;style?:StyleProp<ViewStyle>;disabled?:boolean;compact?:boolean;variant?:'rose'|'light'};
+export function PrimaryButton({title,onPress,style,disabled=false,compact=false,variant='rose'}:Props){const light=variant==='light';return <Pressable accessibilityRole="button" onPress={onPress} disabled={disabled} style={({pressed})=>[styles.button,compact?styles.compact:null,light?styles.light:styles.rose,pressed&&!disabled?styles.pressed:null,disabled?styles.disabled:null,style]}><Text style={[styles.label,light?styles.lightLabel:null]}>{title}</Text></Pressable>}
+const styles=StyleSheet.create({button:{minHeight:54,paddingHorizontal:30,borderRadius:999,alignItems:'center',justifyContent:'center',shadowColor:'#7B2938',shadowOffset:{width:0,height:7},shadowOpacity:0.16,shadowRadius:12,elevation:4},rose:{backgroundColor:theme.colors.roseDeep},light:{backgroundColor:'rgba(255,255,255,0.72)',borderWidth:1,borderColor:'rgba(139,30,45,0.14)'},compact:{minHeight:46,paddingHorizontal:22},label:{color:'#FFF9F6',fontSize:16,fontWeight:'700',letterSpacing:0.3},lightLabel:{color:theme.colors.ink},pressed:{transform:[{scale:0.98}],opacity:0.92},disabled:{opacity:0.45}});
